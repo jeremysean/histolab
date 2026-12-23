@@ -18,7 +18,7 @@ This application uses a convolutional neural network trained on the LC25000 data
 - **Real-time Classification** - Upload and analyze histopathology images instantly
 - **Confidence Thresholding** - 90% confidence threshold to ensure reliable predictions
 - **Probability Distribution** - View classification probabilities for all tissue types
-- **Model Performance** - Achieves 96% accuracy on the LC25000 dataset
+- **Model Performance** - 96% accuracy on 2,499 held-out test images from LC25000
 - **Professional UI** - Clean, modern interface with intuitive navigation
 - **Hugging Face Integration** - Seamless model loading from Hugging Face Hub
 
@@ -33,8 +33,8 @@ This application uses a convolutional neural network trained on the LC25000 data
 
 1. Clone this repository:
 ```bash
-git clone <repository-url>
-cd histopathology-classifier
+git clone https://github.com/jeremysean/histolab.git
+cd histolab
 ```
 
 2. Install required dependencies:
@@ -51,15 +51,7 @@ The application will open in your default web browser at `http://localhost:8501`
 
 ## Requirements
 
-Create a `requirements.txt` file with the following dependencies:
-
-```
-streamlit>=1.28.0
-tensorflow>=2.13.0
-numpy>=1.24.0
-Pillow>=10.0.0
-huggingface-hub>=0.17.0
-```
+The versions are in [`requirements.txt`](requirements.txt).
 
 ## Configuration
 
@@ -97,14 +89,15 @@ CONFIDENCE_THRESHOLD = 0.90  # Adjust between 0.0 and 1.0
 
 ### Architecture
 
-- Base architecture: Convolutional Neural Network
+- Base architecture: custom CNN with residual connections and squeeze-and-excitation blocks, trained from scratch
 - Input size: 224×224×3 (RGB images)
 - Output classes: 5 tissue types
 - Model format: Keras (.keras)
 
 ### Performance Metrics
 
-- Training accuracy: 96%
+- Test accuracy: 96% on 2,499 held-out images
+- Weakest class: lung adenocarcinoma, recall 0.84
 - Dataset size: 25,000 images
 - Image resolution: 224×224 pixels
 - Color channels: RGB (3 channels)
@@ -170,13 +163,11 @@ If images fail to process:
 - Verify the image has sufficient resolution
 - Try converting the image to RGB format before upload
 
-## Contributing
-
-Contributions are welcome. Please ensure all code follows Python best practices and includes appropriate documentation.
-
 ## License
 
-This project is provided as-is for research and educational purposes. Please refer to the LC25000 dataset license for data usage terms.
+All rights reserved. The source is published for viewing only. See [LICENSE](LICENSE).
+
+The LC25000 dataset and the model on Hugging Face keep their own licenses.
 
 ## Acknowledgments
 
@@ -184,13 +175,3 @@ This project is provided as-is for research and educational purposes. Please ref
 - Hugging Face for model hosting infrastructure
 - Streamlit for the web framework
 - TensorFlow team for the deep learning framework
-
-## Contact
-
-For questions, issues, or contributions, please open an issue in the repository or contact the maintainers.
-
----
-
-**Version**: 1.0.0  
-**Last Updated**: December 2025  
-**Status**: Active Development
